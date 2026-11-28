@@ -18,6 +18,7 @@ SVC = {s['slug']: s for s in SERVICES}
 IND = {i['slug']: i for i in INDUSTRIES}
 INS = {i['slug']: i for i in INSIGHTS}
 PAGES = []  # (path, priority) for sitemap
+INDEXNOW_KEY = 'd05d1e11785cf33908005fbac6f2763a'  # IndexNow key; file /<key>.txt is generated at the site root
 ASSET_V = '3'
 
 def e(s): return html.escape(s, quote=True)
@@ -498,6 +499,7 @@ def build_meta():
     ai = ''.join(f'\nUser-agent: {b}\nAllow: /\nDisallow: /operator/\n' for b in ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended'])
     robots = 'User-agent: *\nDisallow: /\n' if STAGING else f'User-agent: *\nAllow: /\nDisallow: /operator/\n{ai}\nSitemap: {BASE}/sitemap.xml\n'
     open(os.path.join(OUT, 'robots.txt'), 'w').write(robots)
+    open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
     # Cloudflare Pages / Netlify: redirects and headers
     open(os.path.join(OUT, '_redirects'), 'w').write(
         '# Permanent redirects (Cloudflare Pages / Netlify syntax)\n'
