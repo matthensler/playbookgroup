@@ -85,6 +85,10 @@ def page(path, title, meta, body, schema=(), priority='0.7', noindex=False, extr
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());
+(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-TVL929JX');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="0191849F8B23D84BB5452E1415843B6C">
 <title>{e(title)}</title>
@@ -101,6 +105,7 @@ def page(path, title, meta, body, schema=(), priority='0.7', noindex=False, extr
 {schemas}
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVL929JX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {header(path)}
 <main id="main">
 {body}
