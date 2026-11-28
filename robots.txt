@@ -4,17 +4,30 @@ Disallow: /operator/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /operator/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /operator/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /operator/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /operator/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /operator/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /operator/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /operator/
 
 Sitemap: https://playbookgroup.net/sitemap.xml
