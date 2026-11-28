@@ -86,6 +86,7 @@ def page(path, title, meta, body, schema=(), priority='0.7', noindex=False, extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="0191849F8B23D84BB5452E1415843B6C">
 <title>{e(title)}</title>
 <meta name="description" content="{e(meta)}">
 <link rel="canonical" href="{canonical}">
