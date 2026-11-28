@@ -1,0 +1,6 @@
+# Permanent redirects (Cloudflare Pages / Netlify syntax)
+/index.html          /            301
+/home                /            301
+/case-studies        /results/    301
+/case-studies/       /results/    301
+/services/fractional-cmo-services   /services/fractional-cmo/   301
