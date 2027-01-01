@@ -359,7 +359,9 @@ def build_core():
 <p>Our work spans <a href="/services/">sixteen services</a> across strategy, brand, growth and operations, for companies in <a href="/industries/">B2B, consumer and professional services</a> across the United States.</p></div></div></section>
 <section class="cream"><div class="wrap"><p class="eyebrow">What we believe</p><h2 style="margin-bottom:44px">Four things that <span class="pink">shape every engagement.</span></h2>
 <div class="grid g4">{"".join(f'<div class="card white"><span class="k">0{i+1}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(principles))}</div></div></section>
-<section><div class="wrap split"><div><p class="eyebrow">Our agencies</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
+<section><div class="wrap split"><div><p class="eyebrow">Where we work</p><h2>National expertise. <span class="pink">Local market focus.</span></h2></div>
+<div class="prose"><p>We help companies across the United States grow through marketing strategies tailored to their industry and their communities. Every plan starts with your customers, your competitors and the places you sell.</p><p>You’ll have a dedicated team, regular strategy meetings by phone or video, direct communication and clear reports. Think of us as an extension of your business.</p></div></div></section>
+<section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Our agencies</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
 <div><p class="lede">Playbook leads the strategy. For specialist execution, the group has eighteen agencies, twelve by industry and six by craft, and Hop To It Events for brand activations, team building and live events.</p><p><a class="textlink" href="/our-network/">Meet our agencies →</a></p></div></div></section>
 {cta()}'''
     page('/about/', 'About Playbook | Strategic Marketing Consulting Firm', 'Playbook is a strategic marketing consulting firm for CEOs, founders and growing companies, providing marketing strategy, fractional CMO leadership and planning.',
