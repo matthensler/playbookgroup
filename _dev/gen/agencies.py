@@ -1,7 +1,7 @@
 """The 18 specialist agencies and the events company.
 LIVE decides where a link goes: a domain listed there links straight to its site, the others go to the card on /our-network/.
 When a new agency site launches, add its domain to LIVE and run build.py."""
-LIVE = {'www.legalmarketingfirm.net','petcaremarketing.net'}
+LIVE = {'www.legalmarketingfirm.net','petcaremarketing.net','therestaurantmarketing.agency','thehotelmarketing.agency','financialservicesmarketing.net','seniorlivingmarketing.net','foodandbeveragemarketing.net','theb2bmarketing.agency','thehomeservicesmarketing.agency','thedentalmarketing.agency','themedspamarketing.agency'}
 
 INDUSTRY = [
  ('Restaurant Marketing', 'therestaurantmarketing.agency', 'Search, online ordering, reviews and ads for restaurants, bars and small groups.'),
