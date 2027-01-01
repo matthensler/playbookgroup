@@ -25,7 +25,7 @@ All asset paths are root-relative (`/assets/...`), so the site must be served fr
 
 ## Before launch — checklist
 
-1. **Lead endpoint** — deploy `apps-script/Code.gs` (instructions at the top of the file) and paste the `/exec` URL into `site/assets/js/config.js → leadEndpoint`. Until then, forms fall back to opening an email to hello@playbookgroup.net.
+1. **Lead endpoint** — connected to the shared Playbook lead sheet in `assets/js/config.js`. Script source: `apps-script/Code.gs`.
 2. **Domain** — canonicals/sitemap use `https://playbookgroup.net` (matches `CNAME`). If www becomes primary, change `BASE` in `gen/build.py` and rebuild; 301 the other host at the DNS/host level.
 3. **LinkedIn** — set `LINKEDIN` in `gen/build.py` to show it in the footer.
 4. **Network links** — Home Services Marketing Firm and Med Marketing are listed without links until their live URLs are confirmed (edit the `net` list in `build_core()` and the `network` tuple in `gen/industries.py`).

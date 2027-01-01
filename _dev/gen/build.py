@@ -7,6 +7,7 @@ from industries import INDUSTRIES
 from cases import CASES, CASE_BY_ID, FILTERS
 from tools_content import TOOLS, TOOL_BY_SLUG
 from insights import INSIGHTS
+import re, agencies
 
 BASE = 'https://playbookgroup.net'
 STAGING = '--staging' in sys.argv
@@ -19,7 +20,7 @@ IND = {i['slug']: i for i in INDUSTRIES}
 INS = {i['slug']: i for i in INSIGHTS}
 PAGES = []  # (path, priority) for sitemap
 INDEXNOW_KEY = 'd05d1e11785cf33908005fbac6f2763a'  # IndexNow key; file /<key>.txt is generated at the site root
-ASSET_V = '3'
+ASSET_V = '4'
 
 def e(s): return html.escape(s, quote=True)
 def h1(parts, cls=''):
@@ -30,7 +31,8 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + 
        "url": BASE + "/", "logo": BASE + "/assets/images/playbook-logo.png", "email": EMAIL,
        "description": "Strategic marketing consulting firm providing marketing strategy, fractional CMO services, marketing planning and audits for CEOs, founders and growing companies.",
        "areaServed": {"@type": "Country", "name": "United States"},
-       "knowsAbout": ["Marketing strategy", "Fractional CMO", "Marketing planning", "Marketing audit", "Brand strategy", "Go-to-market strategy", "Demand generation"]}
+       "subOrganization": [{"@type": "Organization", "name": html.unescape(n), "url": f"https://{d}/"} for n, d, _ in agencies.INDUSTRY + agencies.SERVICE if d in agencies.LIVE] + [{"@type": "Organization", "name": "Hop To It Events", "url": "https://hoptoit.events/"}],
+       "knowsAbout": ["Marketing strategy", "Fractional CMO", "Marketing planning", "Marketing audit", "Brand strategy", "Go-to-market strategy", "Demand generation", "Experiential marketing", "Corporate events", "Team building"]}
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 
@@ -42,16 +44,16 @@ def faq_ld(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
-NAV = [('Services', '/services/'), ('Industries', '/industries/'), ('Tools', '/tools/'), ('Results', '/results/'), ('About', '/about/')]
+NAV = [('Services', '/services/'), ('Our Agencies', '/our-network/'), ('Events', '/our-network/#events'), ('Industries', '/industries/'), ('Tools', '/tools/'), ('Results', '/results/'), ('About', '/about/')]
 
 def header(path):
-    links = ''.join(f'<li><a href="{u}"{" aria-current=page" if path.startswith(u) else ""}>{n}</a></li>' for n, u in NAV)
+    links = ''.join(f'<li><a href="{u}"{" aria-current=page" if path.startswith(u) and "#" not in u else ""}>{n}</a></li>' for n, u in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap nav">
-<a class="logo" href="/" aria-label="Playbook home"><img src="/assets/images/playbook-logo.png" alt="Playbook" width="170" height="34"></a>
+<header class="site-header light"><div class="wrap nav">
+<a class="logo" href="/" aria-label="Playbook home"><img src="/assets/images/playbook-logo.svg" alt="Playbook" width="170" height="34"></a>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
 <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
-<ul class="nav-links">{links}<li><a class="btn btn-white" href="/contact/">Talk to Us</a></li></ul>
+<ul class="nav-links">{links}<li><a class="btn btn-black" href="/contact/">Talk to Us</a></li></ul>
 </div></header>'''
 
 def footer():
@@ -61,11 +63,11 @@ def footer():
     li = f'<li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>' if LINKEDIN else ''
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot">
-<div><img src="/assets/images/playbook-logo.png" alt="Playbook" width="150" height="30" loading="lazy" style="height:30px;width:auto"><p class="tag">Strategic marketing leadership for CEOs, founders and growing companies.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div><img src="/assets/images/playbook-logo.svg" alt="Playbook" width="150" height="30" loading="lazy" style="height:30px;width:auto"><p class="tag">Strategic marketing leadership for CEOs, founders and growing companies.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h4>Services</h4><ul>{svc}<li><a href="/services/">All services →</a></li></ul></div>
 <div><h4>Industries</h4><ul>{ind}<li><a href="/industries/">All industries →</a></li></ul></div>
 <div><h4>Free tools</h4><ul>{tls}<li><a href="/tools/">All tools →</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/our-approach/">Our approach</a></li><li><a href="/results/">Results</a></li><li><a href="/insights/">Insights</a></li><li><a href="/our-network/">Our network</a></li><li><a href="/contact/">Contact</a></li>{li}</ul></div>
+<div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/our-approach/">Our approach</a></li><li><a href="/results/">Results</a></li><li><a href="/insights/">Insights</a></li><li><a href="/our-network/">Our agencies</a></li><li><a href="/our-network/#events">Events</a></li><li><a href="/contact/">Contact</a></li>{li}</ul></div>
 </div>
 <div class="foot-base"><span>© {datetime.date.today().year} Playbook Group. All rights reserved.</span><span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span></div>
 </div></footer>'''
@@ -170,43 +172,9 @@ def ticks(items): return '<ul class="ticks">' + ''.join(f'<li>{x}</li>' for x in
 
 # ---------------------------------------------------------------- HOME
 def build_home():
-    tabs = ''.join(f'<button class="diag-tab" role="tab" id="diag-tab-{i}" aria-controls="diag-panel-{i}" aria-selected="{"true" if i == 0 else "false"}"><span class="n">0{i+1}</span><span class="t">{d[0]}</span></button>' for i, d in enumerate(DIAG))
-    panels = ''.join(f'''<div class="diag-panel" role="tabpanel" id="diag-panel-{i}" aria-labelledby="diag-tab-{i}"{" hidden" if i else ""}>
-<div><p class="read">Our read</p><h2>{d[1]}<br><span class="pink">{d[2]}</span></h2></div>
-<div><p class="start">We’d start with</p><h3>{d[3]}</h3><p>{d[4]}</p><div class="btn-row"><a class="btn btn-pink" href="/contact/">Book a Strategy Call →</a><a class="btn btn-outline" href="{d[5]}">{d[6]}</a></div></div></div>''' for i, d in enumerate(DIAG))
-    stats = [('12x', 'Employee advocacy ROI', 'Global B2B Tech Brand', 'global-b2b-tech-brand'), ('+50%', 'Client intake', 'Regional Law Firm', 'regional-law-firm'), ('1.3B', 'Impressions (+24% YOY)', 'National Media &amp; Entertainment Brand', 'national-media-entertainment-brand')]
-    stats_html = ''.join(f'<div class="stat"><div class="v">{v}</div><div class="l">{l}</div><div class="c">{c}</div></div>' for v, l, c, _ in stats)
-    services = ''.join(svc_card(s) for s in ['marketing-strategy', 'fractional-cmo', 'marketing-audit', 'marketing-planning', 'brand-strategy', 'go-to-market-strategy'])
-    body = f'''<section class="dark hero"><div class="wrap">
-<p class="eyebrow">Start with a diagnosis</p>
-<h1>Where’s your marketing <span class="pink">right now?</span></h1>
-<p class="lede">Playbook is a strategic marketing consulting firm for CEOs, founders and growing companies. We diagnose what’s really going on, write the Marketing Playbook your team works from, then help you run it.</p>
-<div data-diag><div class="diag-tabs" role="tablist" aria-label="Where is your marketing right now?">{tabs}</div>{panels}</div>
-</div></section>
-
-<section><div class="wrap split">
-<div><p class="eyebrow">Why it works</p><h2>We ask before <span class="pink">we answer.</span></h2><p class="lede">Every engagement starts with listening. Four steps take you from scattered effort to a plan your whole team can follow.</p><p><a class="textlink" href="/our-approach/">See our approach →</a></p></div>
-<div>{steps_html()}</div></div></section>
-
-<section class="cream sec-tight"><div class="wrap"><div class="stats">{stats_html}</div><p style="margin:30px 0 0 28px"><a class="textlink" href="/results/">See all results →</a></p></div></section>
-
-<section><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">What’s in a Playbook</p><h2>Most marketing has a to-do list. <span class="pink">Yours gets a Playbook.</span></h2></div></div>
-{chapters_html()}</div></section>
-
-<section class="dark"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">Free tools</p><h2>Score your marketing <span class="pink">in five minutes.</span></h2></div><a class="btn btn-pink" href="/tools/marketing-maturity-assessment/">Get your Playbook Score →</a></div>
-<div class="grid g4">{"".join(tool_card(t["slug"]) for t in TOOLS if t["slug"] != "marketing-maturity-assessment")}</div>
-<p style="margin-top:28px"><a class="textlink" href="/tools/">All free tools →</a></p></div></section>
-
-<section><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">Services</p><h2>Senior marketing leadership, <span class="pink">where you need it.</span></h2></div><a class="textlink" href="/services/">All 16 services →</a></div>
-<div class="grid g3">{services}</div></div></section>
-
-<section class="cream" id="after-the-playbook"><div class="wrap">
-<div class="section-head"><div><p class="eyebrow">After the Playbook</p><h2>A plan is only as good as <span class="pink">who runs it.</span></h2></div></div>
-{paths_html()}</div></section>
-{cta()}'''
+    # The homepage body is home.html. @@domain@@ becomes the right link for that agency (see agencies.py).
+    body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home.html')).read()
+    body = re.sub('@@(.+?)@@', lambda m: agencies.href(m[1]), body)
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Playbook Group", "publisher": {"@id": BASE + "/#org"}}
     page('/', 'Marketing Strategy Consulting & Fractional CMO Services | Playbook',
          'Playbook is a strategic marketing consulting firm for CEOs and founders: marketing strategy, fractional CMO services, audits and planning — written into a Playbook your team can run.',
@@ -391,8 +359,8 @@ def build_core():
 <p>Our work spans <a href="/services/">sixteen services</a> across strategy, brand, growth and operations, for companies in <a href="/industries/">B2B, consumer and professional services</a> across the United States.</p></div></div></section>
 <section class="cream"><div class="wrap"><p class="eyebrow">What we believe</p><h2 style="margin-bottom:44px">Four things that <span class="pink">shape every engagement.</span></h2>
 <div class="grid g4">{"".join(f'<div class="card white"><span class="k">0{i+1}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(principles))}</div></div></section>
-<section><div class="wrap split"><div><p class="eyebrow">Our network</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
-<div><p class="lede">Playbook leads the strategy. For specialist execution in law firm marketing, home services lead generation, medical marketing and experiential events, we work with related firms in our network.</p><p><a class="textlink" href="/our-network/">Meet our network →</a></p></div></div></section>
+<section><div class="wrap split"><div><p class="eyebrow">Our agencies</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
+<div><p class="lede">Playbook leads the strategy. For specialist execution, the group has eighteen agencies, twelve by industry and six by craft, and Hop To It Events for brand activations, team building and live events.</p><p><a class="textlink" href="/our-network/">Meet our agencies →</a></p></div></div></section>
 {cta()}'''
     page('/about/', 'About Playbook | Strategic Marketing Consulting Firm', 'Playbook is a strategic marketing consulting firm for CEOs, founders and growing companies, providing marketing strategy, fractional CMO leadership and planning.',
          body, schema=[ORG, crumbs_ld(items)], priority='0.8')
@@ -416,19 +384,22 @@ def build_core():
 
     # Network
     items = [('Home', '/'), ('Our network', '/our-network/')]
-    net = [('Legal Marketing Firm', 'https://legalmarketingfirm.net/', 'Law firm marketing execution: search, paid media, content and intake-focused campaigns for law firms.', '/industries/legal/'),
-           ('Home Services Marketing Firm', None, 'Lead generation and campaign execution for home services companies and contractors.', '/industries/home-services/'),
-           ('Med Marketing', None, 'Medical and wellness marketing for practices and healthcare organizations.', '/industries/healthcare/'),
-           ('Hop To It Events', 'https://hoptoit.events/', 'Experiential marketing, live events and brand activations across U.S. markets.', '/services/experiential-marketing/')]
-    cards = ''.join(f'''<div class="card white"><h3>{n}</h3><p style="margin-bottom:18px">{d}</p>{f'<p style="margin:6px 0"><a class="textlink" href="{u}" rel="noopener">Visit {n} →</a></p>' if u else '<p style="margin:6px 0;font-size:14px;color:#777">Website coming soon</p>'}<p style="margin:6px 0"><a class="textlink" href="{r}">How Playbook helps →</a></p></div>''' for n, u, d, r in net)
-    body = hero(items, 'Our network', ('Strategy from Playbook.', 'Specialists when you need them.'),
-                'Playbook leads senior strategy. For deep, day-to-day execution in specific sectors, we work with related firms that share our standards.') + f'''
-<section><div class="wrap"><div class="grid g2">{cards}</div>
-<div class="callout" style="margin-top:48px;max-width:860px"><p><strong>How the relationship works.</strong> Playbook and the firms above are related businesses. We recommend a network firm only where it fits your needs, and we never pass your details to another firm without telling you and getting your permission first. You are always free to choose any partner.</p></div></div></section>
+    def acard(n, d, t):
+        link = f'<a class="textlink" href="https://{d}/" rel="noopener">Visit {n} →</a>' if d in agencies.LIVE else f'<a class="textlink" href="/contact/">Ask us about {n} →</a>'
+        return f'<div class="card white" id="{agencies.slug(d)}"><h3>{n}</h3><p style="margin-bottom:16px">{t}</p><p>{link}</p></div>'
+    ind = ''.join(acard(*a) for a in agencies.INDUSTRY); srv = ''.join(acard(*a) for a in agencies.SERVICE)
+    ev = ''.join(f'<li><a href="{u}"><strong>{t}</strong><span>{d}</span></a></li>' for t, u, d in agencies.EVENTS)
+    body = hero(items, 'Our agencies', ('One Playbook.', 'Eighteen specialists.'),
+                'Playbook leads senior strategy. When the plan calls for hands, it goes to an agency that already knows your industry or the craft. When it calls for a crowd, it goes to our events company.') + f'''
+<section><div class="wrap"><h2>Know your <span class="pink">industry.</span></h2><div class="grid g3" style="margin-top:36px">{ind}</div></div></section>
+<section class="cream"><div class="wrap"><h2>Know the <span class="pink">craft.</span></h2><div class="grid g3" style="margin-top:36px">{srv}</div></div></section>
+<section class="events" id="events"><div class="wrap split"><div><h2>Some plays <span class="pink">need a room.</span></h2><p class="lede">Hop To It Events is the group’s events company. When your plan needs people in the same place, they create it, produce it and run it on the day, in markets across the U.S.</p><div class="btn-row"><a class="btn btn-pink" href="https://hoptoit.events/">Visit Hop To It Events →</a><a class="btn btn-outline" href="/services/experiential-marketing/">Experiential strategy</a></div></div><ul class="evlist">{ev}</ul></div></section>
+<section><div class="wrap"><div class="callout" style="max-width:860px"><p><strong>How the relationship works.</strong> Playbook, the agencies above and Hop To It Events are related businesses. We recommend one only where it fits your needs, and we never pass your details to another firm without telling you and getting your permission first. You are always free to choose any partner.</p></div></div></section>
 {cta()}'''
-    page('/our-network/', 'Our Network: Specialist Marketing Partners | Playbook',
-         'Playbook’s network of related specialist firms: law firm marketing, home services lead generation, medical marketing and experiential events.',
-         body, schema=[crumbs_ld(items)], priority='0.6')
+    itemlist = {"@context": "https://schema.org", "@type": "ItemList", "name": "Playbook Group agencies", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": html.unescape(a[0]), "description": html.unescape(a[2])} for k, a in enumerate(agencies.INDUSTRY + agencies.SERVICE + [('Hop To It Events', '', 'Experiential activations, team building, corporate events and festivals.')])]}
+    page('/our-network/', 'Our Agencies: 18 Specialists and an Events Company | Playbook',
+         'The specialist agencies of Playbook Group: twelve by industry, six by craft, plus Hop To It Events for brand activations, team building and live events.',
+         body, schema=[crumbs_ld(items), itemlist], priority='0.8')
 
     # Contact
     items = [('Home', '/'), ('Contact', '/contact/')]

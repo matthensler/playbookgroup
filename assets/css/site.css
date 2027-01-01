@@ -328,3 +328,19 @@ a.card:hover{transform:translateY(-2px);background:#FFF0F5}
 @media (max-width:560px){.statgrid .v{font-size:32px}.statgrid div{padding:18px 16px}}
 .aside .textlink,.prose .textlink{white-space:normal}
 .prose table{display:block;overflow-x:auto;max-width:100%}
+
+/* 2027 refresh: white header, new homepage, agencies and events */
+.site-header.light .nav-links a{color:#0D0D0D}.site-header.light .nav-links a:hover,.site-header.light .nav-links a[aria-current="page"]{color:#C2185B}
+.site-header.light .nav-links .btn,.site-header.light .nav-links .btn:hover{color:#FFFFFF}
+.site-header.light .nav-burger span,.site-header.light .nav-burger span::before,.site-header.light .nav-burger span::after{background:#0D0D0D}
+.btn-pink,.btn-pink:hover{color:#0D0D0D}.btn-pink:hover{background:#FF5C97}
+section:not(.dark):not(.events) .pink{color:#D91F63}section:not(.dark) .textlink{color:#C2185B}
+.hm{font-weight:400;font-size:18px;line-height:1.5}.hm a{text-decoration:none}.hm a:hover{text-decoration:underline;text-underline-offset:4px}.hm strong{font-weight:700}.hm [hidden]{display:none}.hm ol,.hm ul{line-height:1.55}
+.hm-pick{border:2px solid #5A5A5A;background:#0D0D0D;color:#FFFFFF}.hm-pick:hover{border-color:#FFFFFF}.hm-pick[aria-selected="true"]{border-color:#FF2D78;background:#FF2D78;color:#0D0D0D}
+.events{background:#1F2226;color:#FFFFFF}.events .lede{color:#E2E2E2}.events .btn-outline{color:#FFFFFF;border-color:#8A8F96}
+.evlist{list-style:none;margin:0;padding:0}.evlist a{display:block;text-decoration:none;border-top:1px solid #5B6067;padding:17px 0}.evlist a:hover strong{text-decoration:underline}.evlist strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:23px}
+.card[id]{scroll-margin-top:110px}#events{scroll-margin-top:70px}
+@media (max-width:1180px) and (min-width:901px){.nav-links{gap:16px}.nav-links a{font-size:14px}}
+@media (max-width:900px){.site-header.light .nav-links{background:#FFFFFF;border-bottom-color:#DDDDDD}.site-header.light .nav-links a{border-bottom-color:#EEEEEE}}
+.card .textlink{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:560px){.card[id]{padding:26px 22px}}

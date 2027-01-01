@@ -1,0 +1,34 @@
+"""The 18 specialist agencies and the events company.
+LIVE decides where a link goes: a domain listed there links straight to its site, the others go to the card on /our-network/.
+When a new agency site launches, add its domain to LIVE and run build.py."""
+LIVE = {'www.legalmarketingfirm.net','petcaremarketing.net'}
+
+INDUSTRY = [
+ ('Restaurant Marketing', 'therestaurantmarketing.agency', 'Search, online ordering, reviews and ads for restaurants, bars and small groups.'),
+ ('Hotel Marketing', 'thehotelmarketing.agency', 'Direct bookings, metasearch, websites and guest email for independent hotels and small groups.'),
+ ('Petcare Marketing', 'petcaremarketing.net', 'Local search, booking and rebooking for groomers, vets, trainers, daycares and pet shops.'),
+ ('Financial Services Marketing', 'financialservicesmarketing.net', 'Marketing for advisors, lenders, insurers and accountants, planned with compliance review.'),
+ ('Senior Living Marketing', 'seniorlivingmarketing.net', 'Tours, family follow-up and occupancy marketing for senior living communities.'),
+ ('F&amp;B Marketing', 'foodandbeveragemarketing.net', 'B2B marketing for ingredient suppliers, food manufacturers and packaged brands.'),
+ ('B2B Marketing', 'theb2bmarketing.agency', 'Account-based marketing, LinkedIn, search and sales enablement for long sales cycles.'),
+ ('Home Services Marketing', 'thehomeservicesmarketing.agency', 'Search, ads, call handling and follow-up for contractors and the trades.'),
+ ('Dental Marketing', 'thedentalmarketing.agency', 'New patients, recall and reviews for dental practices and specialists.'),
+ ('Med Spa Marketing', 'themedspamarketing.agency', 'Local search, compliant ads and consultation follow-up for med spas.'),
+ ('Medical Marketing', 'themedicalmarketing.agency', 'Accessible websites, healthcare search and referral marketing for practices and clinics.'),
+ ('Legal Marketing', 'www.legalmarketingfirm.net', 'Law firm marketing execution: search, paid media, content and intake-focused campaigns for law firms.'),
+]
+SERVICE = [
+ ('Website Design Company', 'thewebsitedesign.company', 'Website design, development, redesign, ecommerce and care.'),
+ ('SEO Agency', 'seoagency.company', 'Technical, local and content SEO, plus visibility in AI answers.'),
+ ('Advertising Agency', 'theadvertisingagency.net', 'Media planning and buying across search, social, streaming TV, outdoor, audio and print.'),
+ ('Lead Generation Agency', 'theleadgenerationagency.com', 'Qualified B2B and B2C leads, from first click to CRM.'),
+ ('Social Media Marketing Agency', 'thesocialmediamarketing.agency', 'Strategy, content, short video, creators and community.'),
+ ('AI Marketing Agency', 'aimarketingagency.net', 'Useful, supervised AI: automation, assistants, governance and training.'),
+]
+EVENTS = [('Experiential and brand activations', 'https://hoptoit.events/brand-activations/', 'Sampling, pop-ups and launches people can touch, taste and share.'),
+ ('Team building', 'https://hoptoit.events/corporate-team-building/', 'Chef Battle, Bartender Battle and other ways to get a team out of a meeting.'),
+ ('Corporate events', 'https://hoptoit.events/corporate-event-planning/', 'Client receptions, company celebrations and employee appreciation.'),
+ ('Festivals and community events', 'https://hoptoit.events/festival-event-planning/', 'Public events planned, staffed and produced from start to finish.')]
+
+def slug(domain): return domain.replace('www.', '').split('.')[0]
+def href(domain): return f'https://{domain}/' if domain in LIVE else '/our-network/#' + slug(domain)

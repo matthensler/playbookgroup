@@ -23,11 +23,13 @@
   document.querySelectorAll('[data-diag]').forEach(function (root) {
     var tabs = root.querySelectorAll('[role="tab"]');
     var panels = root.querySelectorAll('[role="tabpanel"]');
+    var art = root.querySelectorAll('[data-art]');
     function select(i, focus) {
       tabs.forEach(function (t, j) {
         t.setAttribute('aria-selected', j === i ? 'true' : 'false');
         t.tabIndex = j === i ? 0 : -1;
         panels[j].hidden = j !== i;
+        if (art[j]) art[j].hidden = j !== i;
       });
       if (focus) tabs[i].focus();
     }
@@ -76,6 +78,8 @@
 
   PB.submitLead = function (payload, msgEl, btn) {
     payload = payload || {};
+    if (!payload.name) payload.name = String(payload.email || '').split('@')[0]; // the lead sheet needs a name; tool forms leave it optional
+    payload.agency = 'Playbook Group';
     payload.source_url = location.href.split('#')[0];
     payload.utm = utms();
     payload.submitted_at = new Date().toISOString();
