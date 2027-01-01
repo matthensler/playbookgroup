@@ -1,7 +1,7 @@
 """The 18 specialist agencies and the events company.
 LIVE decides where a link goes: a domain listed there links straight to its site, the others go to the card on /our-network/.
 When a new agency site launches, add its domain to LIVE and run build.py."""
-LIVE = {'www.legalmarketingfirm.net','petcaremarketing.net','therestaurantmarketing.agency','thehotelmarketing.agency','financialservicesmarketing.net','seniorlivingmarketing.net','foodandbeveragemarketing.net','theb2bmarketing.agency','thehomeservicesmarketing.agency','thedentalmarketing.agency','themedspamarketing.agency','themedicalmarketing.agency','thewebsitedesign.company','seoagency.company','theadvertisingagency.net','theleadgenerationagency.com','thesocialmediamarketing.agency','aimarketingagency.net'}
+LIVE = {'legalmarketingfirm.net','petcaremarketing.net','therestaurantmarketing.agency','thehotelmarketing.agency','financialservicesmarketing.net','seniorlivingmarketing.net','foodandbeveragemarketing.net','theb2bmarketing.agency','thehomeservicesmarketing.agency','thedentalmarketing.agency','themedspamarketing.agency','themedicalmarketing.agency','thewebsitedesign.company','seoagency.company','theadvertisingagency.net','theleadgenerationagency.com','thesocialmediamarketing.agency','aimarketingagency.net'}
 
 INDUSTRY = [
  ('Restaurant Marketing', 'therestaurantmarketing.agency', 'Search, online ordering, reviews and ads for restaurants, bars and small groups.'),
@@ -15,7 +15,7 @@ INDUSTRY = [
  ('Dental Marketing', 'thedentalmarketing.agency', 'New patients, recall and reviews for dental practices and specialists.'),
  ('Med Spa Marketing', 'themedspamarketing.agency', 'Local search, compliant ads and consultation follow-up for med spas.'),
  ('Medical Marketing', 'themedicalmarketing.agency', 'Accessible websites, healthcare search and referral marketing for practices and clinics.'),
- ('Legal Marketing', 'www.legalmarketingfirm.net', 'Law firm marketing execution: search, paid media, content and intake-focused campaigns for law firms.'),
+ ('Legal Marketing', 'legalmarketingfirm.net', 'Law firm marketing execution: search, paid media, content and intake-focused campaigns for law firms.'),
 ]
 SERVICE = [
  ('Website Design Company', 'thewebsitedesign.company', 'Website design, development, redesign, ecommerce and care.'),
