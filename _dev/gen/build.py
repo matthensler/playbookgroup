@@ -30,7 +30,7 @@ def h1(parts, cls=''):
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org", "name": "Playbook Group", "alternateName": "Playbook",
        "url": BASE + "/", "logo": BASE + "/assets/images/playbook-logo.png", "email": EMAIL,
        "description": "Strategic marketing consulting firm providing marketing strategy, fractional CMO services, marketing planning and audits for CEOs, founders and growing companies.",
-       "areaServed": {"@type": "Country", "name": "United States"},
+       "areaServed": [{"@type": "Country", "name": x} for x in ("United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland")],
        "subOrganization": [{"@type": "Organization", "name": html.unescape(n), "url": f"https://{d}/"} for n, d, _ in agencies.INDUSTRY + agencies.SERVICE if d in agencies.LIVE] + [{"@type": "Organization", "name": "Hop To It Events", "url": "https://hoptoit.events/"}],
        "knowsAbout": ["Marketing strategy", "Fractional CMO", "Marketing planning", "Marketing audit", "Brand strategy", "Go-to-market strategy", "Demand generation", "Experiential marketing", "Corporate events", "Team building"]}
 
@@ -216,7 +216,7 @@ def build_services():
 <div class="grid g3">{"".join(case_card(c) for c in ['global-food-brand', 'regional-law-firm', 'global-b2b-tech-brand'])}</div></div></section>
 {cta()}'''
         svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'], "url": f'{BASE}/services/{s["slug"]}/',
-                  "description": s['meta'], "provider": {"@id": BASE + "/#org"}, "areaServed": {"@type": "Country", "name": "United States"}}
+                  "description": s['meta'], "provider": {"@id": BASE + "/#org"}, "areaServed": [{"@type": "Country", "name": x} for x in ("United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland")]}
         page(f'/services/{s["slug"]}/', s['title'], s['meta'], body, schema=[ORG, svc_ld, crumbs_ld(items), faq_ld(s['faqs'])], priority='0.9')
 
 # ---------------------------------------------------------------- INDUSTRIES
@@ -356,11 +356,11 @@ def build_core():
 <section><div class="wrap split"><div><p class="eyebrow">What we do</p><h2>Strategy first. <span class="pink">Then everything else.</span></h2></div>
 <div class="prose"><p>Most companies we meet aren’t short of marketing activity. They’re short of direction: a shared view of who they’re for, what matters most this year, and how they’ll know it’s working.</p>
 <p>We fix that by writing a <a href="/our-approach/">Marketing Playbook</a> — positioning, strategic initiatives, a tactical plan and KPIs — and then helping you run it, whether through <a href="/services/fractional-cmo/">fractional CMO leadership</a>, an execution retainer or training your team to take it from there.</p>
-<p>Our work spans <a href="/services/">sixteen services</a> across strategy, brand, growth and operations, for companies in <a href="/industries/">B2B, consumer and professional services</a> across the United States.</p></div></div></section>
+<p>Our work spans <a href="/services/">sixteen services</a> across strategy, brand, growth and operations, for companies in <a href="/industries/">B2B, consumer and professional services</a>, in local, national and international markets.</p></div></div></section>
 <section class="cream"><div class="wrap"><p class="eyebrow">What we believe</p><h2 style="margin-bottom:44px">Four things that <span class="pink">shape every engagement.</span></h2>
 <div class="grid g4">{"".join(f'<div class="card white"><span class="k">0{i+1}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(principles))}</div></div></section>
-<section><div class="wrap split"><div><p class="eyebrow">Where we work</p><h2>National expertise. <span class="pink">Local market focus.</span></h2></div>
-<div class="prose"><p>We help companies across the United States grow through marketing strategies tailored to their industry and their communities. Every plan starts with your customers, your competitors and the places you sell.</p><p>You’ll have a dedicated team, regular strategy meetings by phone or video, direct communication and clear reports. Think of us as an extension of your business.</p></div></div></section>
+<section><div class="wrap split"><div><p class="eyebrow">Where we work</p><h2>Global capabilities. <span class="pink">Local market focus.</span></h2></div>
+<div class="prose"><p>Every market is different. We combine industry expertise, market research and targeted marketing to help companies connect with customers wherever they operate. We plan for the United States, the United Kingdom, Canada, Australia, New Zealand, Ireland and beyond.</p><p>You’ll have direct access to a dedicated team, with regular strategy meetings and clear reports. We work as an extension of your business.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Our agencies</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
 <div><p class="lede">Playbook leads the strategy. For specialist execution, the group has eighteen agencies, twelve by industry and six by craft, and Hop To It Events for brand activations, team building and live events.</p><p><a class="textlink" href="/our-network/">Meet our agencies →</a></p></div></div></section>
 {cta()}'''

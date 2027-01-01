@@ -13,7 +13,7 @@
       var s = document.createElement('script');
       s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ga4;
       document.head.appendChild(s);
-      gtag('js', new Date()); gtag('config', CFG.ga4);
+      gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['GB','CH','IS','LI','NO','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE']});gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}); gtag('js', new Date()); gtag('config', CFG.ga4);
     });
   }
   window.PB = window.PB || {};
