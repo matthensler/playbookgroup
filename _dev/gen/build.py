@@ -176,8 +176,8 @@ def build_home():
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home.html')).read()
     body = re.sub('@@(.+?)@@', lambda m: agencies.href(m[1]), body)
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Playbook Group", "publisher": {"@id": BASE + "/#org"}}
-    page('/', 'Marketing Strategy Consulting & Fractional CMO Services | Playbook',
-         'Playbook is a strategic marketing consulting firm for CEOs and founders: marketing strategy, fractional CMO services, audits and planning — written into a Playbook your team can run.',
+    page('/', 'Strategic Marketing Planning & Consulting | Playbook',
+         'Playbook does strategic marketing planning for CEOs, founders and growing companies. One written plan, a clear budget and the specialist teams to carry it out.',
          body, schema=[ORG, website], priority='1.0')
 
 # ---------------------------------------------------------------- SERVICES
