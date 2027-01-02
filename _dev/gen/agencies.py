@@ -1,7 +1,7 @@
-"""The 18 specialist agencies and the events company.
+"""The 29 specialist agencies and the events company.
 LIVE decides where a link goes: a domain listed there links straight to its site, the others go to the card on /our-network/.
 When a new agency site launches, add its domain to LIVE and run build.py."""
-LIVE = {'legalmarketingfirm.net','petcaremarketing.net','therestaurantmarketing.agency','thehotelmarketing.agency','financialservicesmarketing.net','seniorlivingmarketing.net','foodandbeveragemarketing.net','theb2bmarketing.agency','thehomeservicesmarketing.agency','thedentalmarketing.agency','themedspamarketing.agency','themedicalmarketing.agency','thewebsitedesign.company','seoagency.company','theadvertisingagency.net','theleadgenerationagency.com','thesocialmediamarketing.agency','aimarketingagency.net'}
+LIVE = {'travelandtourism.marketing','franchisemarketing.net','theaiconsulting.agency','thesalesconsulting.agency','thebusinessconsulting.company','thefractionalcmo.company','thepublicrelations.agency','thebrandingagency.net','themarketresearch.company','therecruitment.company','theassociationmanagement.agency','legalmarketingfirm.net','petcaremarketing.net','therestaurantmarketing.agency','thehotelmarketing.agency','financialservicesmarketing.net','seniorlivingmarketing.net','foodandbeveragemarketing.net','theb2bmarketing.agency','thehomeservicesmarketing.agency','thedentalmarketing.agency','themedspamarketing.agency','themedicalmarketing.agency','thewebsitedesign.company','seoagency.company','theadvertisingagency.net','theleadgenerationagency.com','thesocialmediamarketing.agency','aimarketingagency.net'}
 
 INDUSTRY = [
  ('Restaurant Marketing', 'therestaurantmarketing.agency', 'Search, online ordering, reviews and ads for restaurants, bars and small groups.'),
@@ -16,6 +16,8 @@ INDUSTRY = [
  ('Med Spa Marketing', 'themedspamarketing.agency', 'Local search, compliant ads and consultation follow-up for med spas.'),
  ('Medical Marketing', 'themedicalmarketing.agency', 'Accessible websites, healthcare search and referral marketing for practices and clinics.'),
  ('Legal Marketing', 'legalmarketingfirm.net', 'Law firm marketing execution: search, paid media, content and intake-focused campaigns for law firms.'),
+ ('Travel &amp; Tourism Marketing', 'travelandtourism.marketing', 'Destination marketing, tourism PR, visitor research and direct bookings for tourism boards, tours and attractions.'),
+ ('Franchise Marketing', 'franchisemarketing.net', 'Franchise development leads, grand openings and local marketing for franchise brands.'),
 ]
 SERVICE = [
  ('Website Design Company', 'thewebsitedesign.company', 'Website design, development, redesign, ecommerce and care.'),
@@ -24,7 +26,19 @@ SERVICE = [
  ('Lead Generation Agency', 'theleadgenerationagency.com', 'Qualified B2B and B2C leads, from first click to CRM.'),
  ('Social Media Marketing Agency', 'thesocialmediamarketing.agency', 'Strategy, content, short video, creators and community.'),
  ('AI Marketing Agency', 'aimarketingagency.net', 'Useful, supervised AI: automation, assistants, governance and training.'),
+ ('Public Relations Agency', 'thepublicrelations.agency', 'Media relations, launches, executive visibility and crisis communications.'),
+ ('Branding Agency', 'thebrandingagency.net', 'Brand strategy, naming, logos, identity systems and brand guidelines.'),
 ]
+ADVISORY = [
+ ('Business Consulting Company', 'thebusinessconsulting.company', 'Growth plans, operations and decision support for owners and leadership teams.'),
+ ('Sales Consulting Agency', 'thesalesconsulting.agency', 'Sales process, pipeline, CRM and coaching for teams that need to close more.'),
+ ('AI Consulting Agency', 'theaiconsulting.agency', 'AI readiness, use cases, governance and training across the whole business.'),
+ ('Fractional CMO Company', 'thefractionalcmo.company', 'Part-time senior marketing leadership that runs the plan, the team and the budget.'),
+ ('Market Research Company', 'themarketresearch.company', 'Surveys, interviews, focus groups and competitor research that settle big decisions.'),
+ ('Recruitment Company', 'therecruitment.company', 'Permanent placement and executive search for employers, plus help for job seekers.'),
+ ('Association Management Agency', 'theassociationmanagement.agency', 'Membership, events, communications and day-to-day management for associations.'),
+]
+ALL = INDUSTRY + SERVICE + ADVISORY
 EVENTS = [('Experiential and brand activations', 'https://hoptoit.events/brand-activations/', 'Sampling, pop-ups and launches people can touch, taste and share.'),
  ('Team building', 'https://hoptoit.events/corporate-team-building/', 'Chef Battle, Bartender Battle and other ways to get a team out of a meeting.'),
  ('Corporate events', 'https://hoptoit.events/corporate-event-planning/', 'Client receptions, company celebrations and employee appreciation.'),

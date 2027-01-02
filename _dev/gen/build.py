@@ -31,7 +31,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + 
        "url": BASE + "/", "logo": BASE + "/assets/images/playbook-logo.png", "email": EMAIL,
        "description": "Strategic marketing consulting firm providing marketing strategy, fractional CMO services, marketing planning and audits for CEOs, founders and growing companies.",
        "areaServed": [{"@type": "Country", "name": x} for x in ("United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland")],
-       "subOrganization": [{"@type": "Organization", "name": html.unescape(n), "url": f"https://{d}/"} for n, d, _ in agencies.INDUSTRY + agencies.SERVICE if d in agencies.LIVE] + [{"@type": "Organization", "name": "Hop To It Events", "url": "https://hoptoit.events/"}],
+       "subOrganization": [{"@type": "Organization", "name": html.unescape(n), "url": f"https://{d}/"} for n, d, _ in agencies.ALL if d in agencies.LIVE] + [{"@type": "Organization", "name": "Hop To It Events", "url": "https://hoptoit.events/"}],
        "knowsAbout": ["Marketing strategy", "Fractional CMO", "Marketing planning", "Marketing audit", "Brand strategy", "Go-to-market strategy", "Demand generation", "Experiential marketing", "Corporate events", "Team building"]}
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
@@ -362,7 +362,7 @@ def build_core():
 <section><div class="wrap split"><div><p class="eyebrow">Where we work</p><h2>Global capabilities. <span class="pink">Local market focus.</span></h2></div>
 <div class="prose"><p>Every market is different. We combine industry expertise, market research and targeted marketing to help companies connect with customers wherever they operate. We plan for the United States, the United Kingdom, Canada, Australia, New Zealand, Ireland and beyond.</p><p>You’ll have direct access to a dedicated team, with regular strategy meetings and clear reports. We work as an extension of your business.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Our agencies</p><h2>Specialists when <span class="pink">you need depth.</span></h2></div>
-<div><p class="lede">Playbook leads the strategy. For specialist execution, the group has eighteen agencies, twelve by industry and six by craft, and Hop To It Events for brand activations, team building and live events.</p><p><a class="textlink" href="/our-network/">Meet our agencies →</a></p></div></div></section>
+<div><p class="lede">Playbook leads the strategy. For specialist execution, the group has twenty-nine specialist firms across industries, marketing crafts and business consulting, and Hop To It Events for brand activations, team building and live events.</p><p><a class="textlink" href="/our-network/">Meet our agencies →</a></p></div></div></section>
 {cta()}'''
     page('/about/', 'About Playbook | Strategic Marketing Consulting Firm', 'Playbook is a strategic marketing consulting firm for CEOs, founders and growing companies, providing marketing strategy, fractional CMO leadership and planning.',
          body, schema=[ORG, crumbs_ld(items)], priority='0.8')
@@ -389,18 +389,19 @@ def build_core():
     def acard(n, d, t):
         link = f'<a class="textlink" href="https://{d}/" rel="noopener">Visit {n} →</a>' if d in agencies.LIVE else f'<a class="textlink" href="/contact/">Ask us about {n} →</a>'
         return f'<div class="card white" id="{agencies.slug(d)}"><h3>{n}</h3><p style="margin-bottom:16px">{t}</p><p>{link}</p></div>'
-    ind = ''.join(acard(*a) for a in agencies.INDUSTRY); srv = ''.join(acard(*a) for a in agencies.SERVICE)
+    ind = ''.join(acard(*a) for a in agencies.INDUSTRY); srv = ''.join(acard(*a) for a in agencies.SERVICE); adv = ''.join(acard(*a) for a in agencies.ADVISORY)
     ev = ''.join(f'<li><a href="{u}"><strong>{t}</strong><span>{d}</span></a></li>' for t, u, d in agencies.EVENTS)
-    body = hero(items, 'Our agencies', ('One Playbook.', 'Eighteen specialists.'),
+    body = hero(items, 'Our agencies', ('One Playbook.', 'Twenty-nine specialists.'),
                 'Playbook leads senior strategy. When the plan calls for hands, it goes to an agency that already knows your industry or the craft. When it calls for a crowd, it goes to our events company.') + f'''
 <section><div class="wrap"><h2>Know your <span class="pink">industry.</span></h2><div class="grid g3" style="margin-top:36px">{ind}</div></div></section>
 <section class="cream"><div class="wrap"><h2>Know the <span class="pink">craft.</span></h2><div class="grid g3" style="margin-top:36px">{srv}</div></div></section>
+<section><div class="wrap"><h2>Know the <span class="pink">business.</span></h2><div class="grid g3" style="margin-top:36px">{adv}</div></div></section>
 <section class="events" id="events"><div class="wrap split"><div><h2>Some plays <span class="pink">need a room.</span></h2><p class="lede">Hop To It Events is the group’s events company. When your plan needs people in the same place, they create it, produce it and run it on the day, in markets across the U.S.</p><div class="btn-row"><a class="btn btn-pink" href="https://hoptoit.events/">Visit Hop To It Events →</a><a class="btn btn-outline" href="/services/experiential-marketing/">Experiential strategy</a></div></div><ul class="evlist">{ev}</ul></div></section>
 <section><div class="wrap"><div class="callout" style="max-width:860px"><p><strong>How the relationship works.</strong> Playbook, the agencies above and Hop To It Events are related businesses. We recommend one only where it fits your needs, and we never pass your details to another firm without telling you and getting your permission first. You are always free to choose any partner.</p></div></div></section>
 {cta()}'''
-    itemlist = {"@context": "https://schema.org", "@type": "ItemList", "name": "Playbook Group agencies", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": html.unescape(a[0]), "description": html.unescape(a[2])} for k, a in enumerate(agencies.INDUSTRY + agencies.SERVICE + [('Hop To It Events', '', 'Experiential activations, team building, corporate events and festivals.')])]}
-    page('/our-network/', 'Our Agencies: 18 Specialists and an Events Company | Playbook',
-         'The specialist agencies of Playbook Group: twelve by industry, six by craft, plus Hop To It Events for brand activations, team building and live events.',
+    itemlist = {"@context": "https://schema.org", "@type": "ItemList", "name": "Playbook Group agencies", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": html.unescape(a[0]), "description": html.unescape(a[2])} for k, a in enumerate(agencies.ALL + [('Hop To It Events', '', 'Experiential activations, team building, corporate events and festivals.')])]}
+    page('/our-network/', 'Our Agencies: 29 Specialists and an Events Company | Playbook',
+         'The specialist agencies of Playbook Group: fourteen by industry, eight by craft and seven for the business behind the marketing, plus Hop To It Events.',
          body, schema=[crumbs_ld(items), itemlist], priority='0.8')
 
     # Contact
